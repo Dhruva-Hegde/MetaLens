@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetaLens - Interactive SEO Meta-Tag Previewer & Generator</title>
+  <meta name="description" content="Instantly preview how your website will appear on Google, Facebook, Twitter/X, and LinkedIn. Generate custom meta tags in one click.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">M</div>
+        <span class="logo-text">METALENS</span>
+      </a>
+      
+      <!-- Developer Profile badge (Digital Heroes Trial Requirement #3) -->
+      <div class="user-badge">
+        <div class="user-avatar">DH</div>
+        <div class="user-info">
+          <span class="user-name" id="profile-name">Dhruva Hegde</span>
+          <span class="user-email" id="profile-email">dhruva.hegde@example.com</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Workspace -->
+  <main>
+    <!-- Left Column: Settings & Fields -->
+    <section class="panel-inputs">
+      <div class="card">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"/></svg>
+          Website Metadata
+        </h2>
+
+        <!-- Field: URL -->
+        <div class="form-group">
+          <label for="meta-url">Website Address (URL)</label>
+          <input type="url" id="meta-url" placeholder="https://yourwebsite.com" value="https://prismic-palette.vercel.app">
+        </div>
+
+        <!-- Field: Title -->
+        <div class="form-group">
+          <div class="label-container">
+            <label for="meta-title">Page Title</label>
+            <span class="char-counter" id="title-counter">0 / 60 chars (Recommended)</span>
+          </div>
+          <input type="text" id="meta-title" placeholder="Stunning portfolio & creative dashboard theme" value="MetaLens — Interactive SEO Meta-Tag Previewer">
+        </div>
+
+        <!-- Field: Description -->
+        <div class="form-group">
+          <div class="label-container">
+            <label for="meta-desc">Meta Description</label>
+            <span class="char-counter" id="desc-counter">0 / 160 chars (Recommended)</span>
+          </div>
+          <textarea id="meta-desc" placeholder="Write a short summary about your page to boost Google organic click rates..."></textarea>
+        </div>
+
+        <!-- Field: Social Image URL -->
+        <div class="form-group">
+          <label for="meta-image-url">Social Media Card Image URL</label>
+          <input type="url" id="meta-image-url" placeholder="https://yourwebsite.com/og-image.jpg" value="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80">
+        </div>
+
+        <!-- Inline drag-drop mock uploader -->
+        <div class="upload-zone" id="upload-zone">
+          <svg class="upload-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span class="upload-text">Or upload custom card image</span>
+          <span class="upload-subtext">Drag & drop or click to upload local card thumbnail</span>
+          <input type="file" id="file-uploader" style="display: none;" accept="image/*">
+        </div>
+        
+        <div id="image-reset-row" class="image-preview-row" style="display: none;">
+          <div class="image-preview-thumbnail" id="preview-thumbnail"></div>
+          <button class="btn btn-primary" id="reset-image-btn" style="width: auto; padding: 0.4rem 0.8rem; font-size: 0.75rem;">Reset Default</button>
+        </div>
+
+        <!-- Extra: Index configuration -->
+        <div class="form-group">
+          <label for="meta-robots">Robots Crawler Settings</label>
+          <select id="meta-robots">
+            <option value="index, follow">index, follow (Default - Allow indexing & links)</option>
+            <option value="noindex, follow">noindex, follow (Do not show on Google search)</option>
+            <option value="index, nofollow">index, nofollow (Show on Google, do not crawl links)</option>
+            <option value="noindex, nofollow">noindex, nofollow (Hidden entirely)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Previews & Code Generator -->
+    <section class="panel-previews">
+      <!-- Live Preview Container -->
+      <div class="card">
+        <h2 class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          Live Card Preview
+        </h2>
+        
+        <!-- Tab Navigation selector -->
+        <div class="preview-tabs">
+          <button class="preview-tab active" data-platform="google">Google</button>
+          <button class="preview-tab" data-platform="facebook">Facebook</button>
+          <button class="preview-tab" data-platform="twitter">Twitter / X</button>
+          <button class="preview-tab" data-platform="linkedin">LinkedIn</button>
+        </div>
+
+        <!-- Previews -->
+        <div class="mock-container" id="mock-container">
+          
+          <!-- 1. Google Mockup -->
+          <div class="google-preview" id="preview-google">
+            <div class="google-url-row">
+              <span class="google-url-domain" id="g-domain">prismic-palette.vercel.app</span>
+              <span class="google-url-path">&rsaquo; search</span>
+            </div>
+            <a href="#" class="google-title" id="g-title">MetaLens — Interactive SEO Meta-Tag Previewer</a>
+            <div class="google-desc" id="g-desc">MetaLens provides real-time SEO previewing and generation tool targeting Google, Facebook, Twitter, and LinkedIn snippets.</div>
+          </div>
+
+          <!-- 2. Facebook Mockup -->
+          <div class="fb-preview" id="preview-facebook" style="display: none;">
+            <div class="fb-header">
+              <div class="fb-avatar">DH</div>
+              <div class="fb-user-info">
+                <span class="fb-username">Dhruva Hegde</span>
+                <span class="fb-time">Just now &middot; Shared with Public</span>
+              </div>
+            </div>
+            <div class="fb-post-text">Check out the new website tool we just launched! 🎉</div>
+            <div class="fb-card">
+              <div class="fb-card-image" id="fb-img" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80');"></div>
+              <div class="fb-card-info">
+                <div class="fb-card-domain" id="fb-domain">PRISMIC-PALETTE.VERCEL.APP</div>
+                <div class="fb-card-title" id="fb-title">MetaLens — Interactive SEO Meta-Tag Previewer</div>
+                <div class="fb-card-desc" id="fb-desc">MetaLens provides real-time SEO previewing and generation tool targeting Google, Facebook, Twitter, and LinkedIn snippets.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Twitter / X Mockup -->
+          <div class="tw-preview" id="preview-twitter" style="display: none;">
+            <div class="tw-image" id="tw-img" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80');"></div>
+            <div class="tw-info">
+              <div class="tw-domain" id="tw-domain">prismic-palette.vercel.app</div>
+              <div class="tw-title" id="tw-title">MetaLens — Interactive SEO Meta-Tag Previewer</div>
+              <div class="tw-desc" id="tw-desc">MetaLens provides real-time SEO previewing and generation tool targeting Google, Facebook, Twitter, and LinkedIn snippets.</div>
+            </div>
+          </div>
+
+          <!-- 4. LinkedIn Mockup -->
+          <div class="li-preview" id="preview-linkedin" style="display: none;">
+            <div class="li-header">
+              <div class="li-avatar">DH</div>
+              <div class="li-user-info">
+                <span class="li-username">Dhruva Hegde</span>
+                <span class="li-user-title">Frontend Engineer</span>
+                <span class="li-time">1m &middot; Edited</span>
+              </div>
+            </div>
+            <div class="li-post-text">Highly recommended utility for web design and search index visibility optimization:</div>
+            <div class="li-card">
+              <div class="li-card-image" id="li-img" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&h=630&q=80');"></div>
+              <div class="li-card-info">
+                <div class="li-card-title" id="li-title">MetaLens — Interactive SEO Meta-Tag Previewer</div>
+                <div class="li-card-domain" id="li-domain">prismic-palette.vercel.app</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Code Block Generator -->
+      <div class="card">
+        <div class="code-panel">
+          <div class="code-header">
+            <span class="code-title">Generated HTML Meta Tags</span>
+          </div>
+          <div class="code-box">
+            <pre><code id="tags-code-output">Loading...</code></pre>
+          </div>
+          <button class="btn btn-primary" id="copy-tags-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Meta Tags
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        &copy; 2026 MetaLens. All rights reserved.
+      </div>
+      <!-- Mandatory Portfolio & Partner link (Requirement #2) -->
+      <a href="https://digitalheroesco.com" target="_blank" class="dh-btn" id="dh-button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="margin-right: 0.25rem;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Built for Digital Heroes
+      </a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
